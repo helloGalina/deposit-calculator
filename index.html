@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор вкладов</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center my-4">Калькулятор доходности вкладов</h1>
+        <form id="depositForm" class="border p-4 rounded bg-light">
+            <div class="mb-3">
+                <label class="form-label">Тип расчета:</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" id="simple" name="type" value="simple" checked>
+                    <label class="form-check-label" for="simple">Простые проценты (без капитализации) 
+                        <span class="help-icon" data-bs-toggle="tooltip" data-bs-title="Проценты начисляются только на начальную сумму вклада. Они не добавляются к вкладу, а выплачиваются отдельно в конце срока.">?</span>
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" id="compound" name="type" value="compound">
+                    <label class="form-check-label" for="compound">Сложные проценты (с капитализацией) 
+                        <span class="help-icon" data-bs-toggle="tooltip" data-bs-title="Проценты начисляются на начальную сумму и на ранее начисленные проценты, увеличивая вклад. Начисляются регулярно, например, ежемесячно.">?</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="amount" class="form-label">Сумма вклада (руб.):</label>
+                <input type="number" class="form-control" id="amount" min="10000" max="100000000" value="100000" required>
+                <input type="range" class="form-range mt-2" id="amountSlider" min="10000" max="100000000" value="100000">
+            </div>
+
+            <div class="mb-3">
+                <label for="rate" class="form-label">Годовая ставка (%):</label>
+                <input type="number" class="form-control" id="rate" min="0" step="0.1" value="10" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="totalDays" class="form-label">Срок размещения (в днях):</label>
+                <input type="number" class="form-control" id="totalDays" min="1" value="365" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="daysInYear" class="form-label">Число дней в году:</label>
+                <input type="number" class="form-control" id="daysInYear" min="365" max="366" value="365" required>
+            </div>
+
+            <div id="periodGroup" class="mb-3 hidden">
+                <label for="periodDays" class="form-label">Период капитализации (в днях, напр. 30 для ежемесячной):</label>
+                <input type="number" class="form-control" id="periodDays" min="1" value="30" required>
+            </div>
+
+            <div id="error" class="text-danger mb-3"></div>
+
+            <button type="button" class="btn btn-primary w-100" onclick="calculate()">Рассчитать</button>
+        </form>
+
+        <div id="result" class="mt-4 p-3 bg-info text-white rounded" style="display: none;">
+            <h2>Результат:</h2>
+            <p id="interest"></p>
+            <p id="total"></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="main.js"></script>
+</body>
+</html>
